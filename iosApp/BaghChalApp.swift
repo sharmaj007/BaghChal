@@ -24,11 +24,17 @@ struct GameWebView: UIViewRepresentable {
         let mainBundleUrl = Bundle.main.bundleURL
         let directUrl = mainBundleUrl.appendingPathComponent("bagh_chal_bilingual.html")
 
-        if let htmlPath = Bundle.main.path(forResource: "bagh_chal_bilingual", ofType: "html") {
+        if let htmlPath = Bundle.main.path(forResource: "bagh_chal_bilingual", ofType: "html"),
+           let htmlData = try? Data(contentsOf: URL(fileURLWithPath: htmlPath)),
+           let htmlString = String(data: htmlData, encoding: .utf8) {
+            webView.loadHTMLString(htmlString, baseURL: mainBundleUrl)
+        } else if fileManager.fileExists(atPath: directUrl.path),
+                  let htmlData = try? Data(contentsOf: directUrl),
+                  let htmlString = String(data: htmlData, encoding: .utf8) {
+            webView.loadHTMLString(htmlString, baseURL: mainBundleUrl)
+        } else if let htmlPath = Bundle.main.path(forResource: "bagh_chal_bilingual", ofType: "html") {
             let url = URL(fileURLWithPath: htmlPath)
             webView.loadFileURL(url, allowingReadAccessTo: mainBundleUrl)
-        } else if fileManager.fileExists(atPath: directUrl.path) {
-            webView.loadFileURL(directUrl, allowingReadAccessTo: mainBundleUrl)
         }
         return webView
     }
