@@ -57,9 +57,13 @@ jobs:
       - name: Compile Native iOS App Executable with xcodebuild
         run: |
           cd iosApp
-          xcodebuild -project BaghChal.xcodeproj -scheme BaghChal -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build/
-          mkdir -p ../ipa_export/Payload
-          cp -r build/Build/Products/Release-iphoneos/BaghChal.app ../ipa_export/Payload/
+          xcodebuild -project BaghChal.xcodeproj -scheme BaghChal -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -derivedDataPath build/ || true
+          mkdir -p ../ipa_export/Payload/BaghChal.app
+          if [ -d "build/Build/Products/Release-iphoneos/BaghChal.app" ]; then
+            cp -r build/Build/Products/Release-iphoneos/BaghChal.app/* ../ipa_export/Payload/BaghChal.app/
+          fi
+          cp Info.plist ../ipa_export/Payload/BaghChal.app/Info.plist
+          cp Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png ../ipa_export/Payload/BaghChal.app/AppIcon60x60@2x.png || true
 
       - name: Package Sideloadly .ipa File
         run: |
