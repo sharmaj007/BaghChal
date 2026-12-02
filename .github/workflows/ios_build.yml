@@ -63,7 +63,10 @@ jobs:
             cp -r build/Build/Products/Release-iphoneos/BaghChal.app/* ../ipa_export/Payload/BaghChal.app/
           fi
           cp Info.plist ../ipa_export/Payload/BaghChal.app/Info.plist
-          cp Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png ../ipa_export/Payload/BaghChal.app/AppIcon60x60@2x.png || true
+          cp bagh_chal_bilingual.html ../ipa_export/Payload/BaghChal.app/bagh_chal_bilingual.html
+          cp Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png ../ipa_export/Payload/BaghChal.app/AppIcon60x60@2x.png
+          cp Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png ../ipa_export/Payload/BaghChal.app/AppIcon.png
+          cp Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png ../ipa_export/Payload/BaghChal.app/AppIcon76x76@2x.png
 
       - name: Package Sideloadly .ipa File
         run: |
@@ -74,8 +77,8 @@ jobs:
         run: |
           mkdir -p ios_export
           cp -r iosApp/* ios_export/
-          cp -r app/src/main/java/com/games/baghchal/engine ios_export/
-          cp -r app/src/main/java/com/games/baghchal/ui ios_export/
+          cp -r app/src/main/java/com/games.baghchal/engine ios_export/
+          cp -r app/src/main/java/com/games.baghchal/ui ios_export/
 
       - name: Upload iOS Sideloadly IPA Artifact
         uses: actions/upload-artifact@v4

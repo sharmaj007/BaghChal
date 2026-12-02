@@ -14,16 +14,21 @@ struct GameWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
-        config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.scrollView.isScrollEnabled = false
         webView.isOpaque = false
         webView.backgroundColor = UIColor(red: 248/255.0, green: 249/255.0, blue: 250/255.0, alpha: 1.0)
 
+        let fileManager = FileManager.default
+        let mainBundleUrl = Bundle.main.bundleURL
+        let directUrl = mainBundleUrl.appendingPathComponent("bagh_chal_bilingual.html")
+
         if let htmlPath = Bundle.main.path(forResource: "bagh_chal_bilingual", ofType: "html") {
             let url = URL(fileURLWithPath: htmlPath)
-            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+            webView.loadFileURL(url, allowingReadAccessTo: mainBundleUrl)
+        } else if fileManager.fileExists(atPath: directUrl.path) {
+            webView.loadFileURL(directUrl, allowingReadAccessTo: mainBundleUrl)
         }
         return webView
     }
