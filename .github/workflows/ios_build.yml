@@ -45,7 +45,7 @@ jobs:
 
   build-ios:
     name: Build iOS Package (.ipa & KMP Source)
-    runs-on: macos-13
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Code
