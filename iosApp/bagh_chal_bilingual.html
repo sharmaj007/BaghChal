@@ -692,14 +692,14 @@ function drawPieces(){
 
     if(sel){
       ctx.beginPath();
-      ctx.arc(x,y,p==='T'?14:10,0,Math.PI*2);
+      ctx.arc(x,y,p==='T'?22:15,0,Math.PI*2);
       ctx.fillStyle=p==='T'?'rgba(196,90,0,0.25)':'rgba(46,125,50,0.25)';
       ctx.fill();
       ctx.strokeStyle=p==='T'?'#C45A00':'#2E7D32';
       ctx.lineWidth=3;ctx.stroke();
     }
 
-    ctx.font=p==='T'?'28px sans-serif':'18px sans-serif';
+    ctx.font=p==='T'?'42px sans-serif':'27px sans-serif';
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(p==='T'?'🐅':'🐐',x,y+0.5);
   }
